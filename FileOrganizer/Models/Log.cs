@@ -12,7 +12,7 @@ namespace FileOrganizer.Models
 		public static void Append(string str)
 		{
 			foreach (var l in str.Split("\r\n")) {
-				foreach (var s in l.Split(new char[] { '\r', '\n' })) {
+				foreach (var s in l.Split(['\r', '\n'])) {
 					System.Diagnostics.Debug.WriteLine(s);
 					strings.Enqueue(s);
 				}

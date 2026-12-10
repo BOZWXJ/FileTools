@@ -1,10 +1,5 @@
 ﻿using Livet;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FileEraser.Models
 {
@@ -35,9 +30,7 @@ namespace FileEraser.Models
 		public bool Check(string path)
 		{
 			try {
-				if (Contents == null) {
-					Contents = File.ReadAllBytes(FilePath);
-				}
+				Contents ??= File.ReadAllBytes(FilePath);
 				byte[] file = File.ReadAllBytes(path);
 				if (Contents.Length != file.Length) {
 					return false;
@@ -68,6 +61,5 @@ namespace FileEraser.Models
 		{
 			return $"{SelectorType}\t{FilePath}";
 		}
-
 	}
 }

@@ -1,19 +1,13 @@
 ﻿using Livet;
-using Livet.Commands;
-using Livet.EventListeners;
-using Livet.Messaging;
 using Livet.Messaging.IO;
 using Livet.Messaging.Windows;
 using PdfImageExtracter.Models;
 using PdfImageExtracter.Properties;
 using Reactive.Bindings;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Reactive.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 
@@ -76,7 +70,7 @@ namespace PdfImageExtracter.ViewModels
 			});
 
 			FolderSelectCommand.Subscribe(() => {
-				FolderSelectionMessage msg = new() { MessageKey = "FolderSelect", Title = "保存先フォルダの選択", Response = new string[] { OutputFolder.Value } };
+				FolderSelectionMessage msg = new() { MessageKey = "FolderSelect", Title = "保存先フォルダの選択", Response = [OutputFolder.Value] };
 				Messenger.Raise(msg);
 				if (msg.Response != null) {
 					OutputFolder.Value = msg.Response.FirstOrDefault();

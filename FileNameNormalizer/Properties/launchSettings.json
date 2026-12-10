@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "FileNameNormalizer": {
+      "commandName": "Project",
+      "workingDirectory": "$(OutDir)\\..\\..\\Test"
+    }
+  }
+}

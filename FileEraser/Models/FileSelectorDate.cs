@@ -1,9 +1,6 @@
 ﻿using Livet;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 
 namespace FileEraser.Models
 {
@@ -63,6 +60,5 @@ namespace FileEraser.Models
 		{
 			return $"{SelectorType}\t{Days}\t{Comparison}";
 		}
-
 	}
 }

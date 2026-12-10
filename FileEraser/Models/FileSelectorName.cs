@@ -1,10 +1,5 @@
 ﻿using Livet;
-using Reactive.Bindings;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 
 namespace FileEraser.Models
@@ -51,6 +46,5 @@ namespace FileEraser.Models
 		{
 			return $"{SelectorType}\t{Pattern}";
 		}
-
 	}
 }

@@ -71,7 +71,7 @@ namespace FileOrganizer.Models
 						}
 						if (flg) {
 							// 変換有り
-							NativeMethods.MoveToTrash(new string[] { file });
+							NativeMethods.MoveToTrash([file]);
 							using (FileStream fs = new(file, FileMode.Create, FileAccess.Write)) {
 								ms.WriteTo(fs);
 							}
@@ -81,7 +81,7 @@ namespace FileOrganizer.Models
 						using Image image = Image.Load(file);
 						if (image.Metadata.DecodedImageFormat is SixLabors.ImageSharp.Formats.Webp.WebpFormat) {
 							image.SaveAsJpeg(Path.ChangeExtension(file, ".jpg"));
-							NativeMethods.MoveToTrash(new string[] { file });
+							NativeMethods.MoveToTrash([file]);
 							Log.Append($"{Path.GetFileName(file)}");
 						}
 					}

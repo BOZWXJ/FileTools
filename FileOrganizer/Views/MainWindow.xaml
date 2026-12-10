@@ -6,10 +6,10 @@
     xmlns:l="http://schemas.livet-mvvm.net/2011/wpf"
     xmlns:ui="http://schemas.modernwpf.com/2019"
     xmlns:vm="clr-namespace:FileOrganizer.ViewModels"
-    Title="MainWindow"
-    ui:WindowHelper.UseModernWindowStyle="True"
+    Title="FileOrganizer"
     Width="525"
     Height="350"
+    ui:WindowHelper.UseModernWindowStyle="True"
     ResizeMode="CanResizeWithGrip">
 
     <Window.DataContext>
@@ -58,29 +58,30 @@
                 Grid.Row="0"
                 Grid.Column="0">
                 <Button
-                    Content="ファイル名修正"
                     Margin="3"
                     HorizontalAlignment="Stretch"
                     Command="{Binding RenameCommand}"
+                    Content="ファイル名修正"
                     IsEnabled="{Binding CanExecute.Value}" />
                 <Button
-                    Content="各サブフォルダに集める"
                     Margin="3"
                     HorizontalAlignment="Stretch"
                     Command="{Binding CollectFilesCommand}"
+                    Content="各サブフォルダに集める"
                     IsEnabled="{Binding CanExecute.Value}" />
                 <Button
-                    Content="フォルダ個別 zip 作成"
                     Margin="3"
                     HorizontalAlignment="Stretch"
                     Command="{Binding ZipCompressCommand}"
+                    Content="フォルダ個別 zip 作成"
                     IsEnabled="{Binding CanExecute.Value}" />
                 <Button
-                    Content="webp 変換"
                     Margin="3"
                     HorizontalAlignment="Stretch"
                     Command="{Binding WebpConvertCommand}"
+                    Content="webp 変換"
                     IsEnabled="{Binding CanExecute.Value}" />
+
             </StackPanel>
             <TextBox
                 x:Name="LogTextBox"
@@ -101,13 +102,13 @@
                 Maximum="{Binding ProgressMax.Value, Mode=OneWay}"
                 Value="{Binding Progress.Value, Mode=OneWay}" />
             <Button
-                Content="Cancel"
                 Grid.Row="1"
                 Grid.RowSpan="2"
                 Grid.Column="2"
                 Margin="3"
                 HorizontalAlignment="Stretch"
                 Command="{Binding CancellCommand}"
+                Content="Cancel"
                 IsEnabled="{Binding CanCancell.Value}" />
             <TextBlock
                 Grid.Row="2"

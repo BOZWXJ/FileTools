@@ -86,7 +86,6 @@ namespace FileOrganizer.ViewModels
 					await Task.Run(() => WebpConvert.Method(msg.Response, _Progress, cts.Token));
 				}
 			});
-
 			// Cancel
 			CanCancell = CanExecute.Select(p => !p).ToReadOnlyReactivePropertySlim().AddTo(CompositeDisposable);
 			CancellCommand = CanCancell.ToReactiveCommand().WithSubscribe(() => {

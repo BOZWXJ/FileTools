@@ -1,13 +1,9 @@
 ﻿using FileEraser.Properties;
 using Livet;
 using Reactive.Bindings;
-using Reactive.Bindings.Extensions;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-
 
 namespace FileEraser.Models
 {
@@ -16,7 +12,7 @@ namespace FileEraser.Models
 		public ReactivePropertySlim<bool> CanExecute { get; } = new(true);
 
 		// 削除条件リスト
-		public ReactiveCollection<IFileSelector> FileSelectorList { get; } = new();
+		public ReactiveCollection<IFileSelector> FileSelectorList { get; } = [];
 
 		// StatusBar
 		public ReactivePropertySlim<string> StatusMessage { get; } = new();
@@ -27,8 +23,7 @@ namespace FileEraser.Models
 		{
 			CanExecute.Value = false;
 
-			List<string> files = new();
-			files.AddRange(Directory.GetFiles(eraseFolder));
+			List<string> files = [.. Directory.GetFiles(eraseFolder)];
 			if (subFolder) {
 				Queue<string> queue = new(Directory.GetDirectories(eraseFolder));
 				while (queue.Count > 0) {
@@ -104,6 +99,5 @@ namespace FileEraser.Models
 			FileSelectorList.Remove(selector);
 			System.Diagnostics.Debug.WriteLine($"DeleteFileSelectorItem {FileSelectorList.Count}");
 		}
-
 	}
 }

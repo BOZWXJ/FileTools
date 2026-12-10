@@ -1,15 +1,9 @@
 ﻿namespace FileOrganizer.Models
 {
-	internal class ProgressInfo
+	internal class ProgressInfo(int value, int valueMax, string message)
 	{
-		public int Value { get; private set; }
-		public int ValueMax { get; private set; }
-		public string Message { get; private set; }
-		public ProgressInfo(int value, int valueMax, string message)
-		{
-			Value = value;
-			ValueMax = valueMax;
-			Message = message;
-		}
+		public int Value { get; private set; } = value;
+		public int ValueMax { get; private set; } = valueMax;
+		public string Message { get; private set; } = message;
 	}
 }

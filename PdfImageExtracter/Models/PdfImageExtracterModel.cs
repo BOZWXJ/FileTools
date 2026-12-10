@@ -2,14 +2,9 @@
 using Livet;
 using Reactive.Bindings;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net.Cache;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using UglyToad.PdfPig;
 using UglyToad.PdfPig.Content;
@@ -92,7 +87,7 @@ namespace PdfImageExtracter.Models
 
 							path = Path.Combine(folder, Path.ChangeExtension($"{name}", "jpg"));
 							using FileStream fs = new(path, FileMode.Create);
-							BitmapEncoder encoder = new JpegBitmapEncoder();
+							JpegBitmapEncoder encoder = new();
 							encoder.Frames.Add(BitmapFrame.Create(bmp));
 							encoder.Save(fs);
 						}
@@ -109,8 +104,8 @@ namespace PdfImageExtracter.Models
 			int width = ((NumericToken)tok).Int;
 			image.ImageDictionary.TryGet(NameToken.Height, out tok);
 			int height = ((NumericToken)tok).Int;
-			int dpX = (int)Math.Round(width / image.Bounds.Width * 72);
-			int dpY = (int)Math.Round(height / image.Bounds.Height * 72);
+			int dpX = (int)Math.Round(width / image.BoundingBox.Width * 72);
+			int dpY = (int)Math.Round(height / image.BoundingBox.Height * 72);
 			image.ImageDictionary.TryGet(NameToken.BitsPerComponent, out tok);
 			int bpc = ((NumericToken)tok).Int;
 			Compression cmp = Compression.CCITTFAX3;
@@ -175,7 +170,7 @@ namespace PdfImageExtracter.Models
 			return bmp;
 		}
 
-		private void SaveRawData(byte[] bytes, string dstFolder, string fileName)
+		private static void SaveRawData(byte[] bytes, string dstFolder, string fileName)
 		{
 			// png  89 50 4E 47
 			// jpeg FF D8
