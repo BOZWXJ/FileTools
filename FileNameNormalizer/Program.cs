@@ -6,7 +6,7 @@ var sjis = Encoding.GetEncoding(932, EncoderFallback.ExceptionFallback, DecoderF
 StringBuilder sb = new();
 
 var dir = Directory.GetCurrentDirectory();
-foreach (var file in Directory.GetFiles(dir).Select(p => Path.GetFileName(p))) {
+foreach (var file in Directory.GetFiles(dir).Select(p => Path.GetFileName(p).Normalize(NormalizationForm.FormC))) {
 	sb.Clear();
 	foreach (char c in file) {
 		try {
